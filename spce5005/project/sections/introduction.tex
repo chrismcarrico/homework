@@ -1,0 +1,22 @@
+\section{Introduction}
+\label{sec:introduction}
+Rendezvous and Proximity Operations (RPO) are missions in which a ``chaser'' space vehicle approaches a ``target''~\cite{fehse2003,reesman2018}.
+These missions are necessary for refueling, repairing, resupplying, or transferring crew to sustain on-orbit vehicles.
+These functions are vital to vehicles like the International Space Station (ISS), which require constant upkeep to
+continue operations~\cite{fehse2003}. RPO missions can also extend the life of otherwise healthy satellites that have run out of propellant via a
+Mission Extension Vehicle (MEV)~\cite{reesman2018}. These special vehicles dock with the target satellite to take over position and attitude control.
+Similarly, retired satellites or other space debris can be docked with and moved out of valuable orbital slots into graveyard orbits.
+
+The benefits of RPO missions are apparent, but bringing two space vehicles to within tens of kilometers, or closer, is difficult.
+Orbital mechanics are counterintuitive, space vehicle speeds are on the order of kilometers per second, onboard resources are
+finite so maneuvers are limited, and any mistake can result in an expensive failure or loss of life~\cite{reesman2018}. For this reason, planners
+need reliable methods for the planning and execution of orbital maneuvers that match the chaser's position, velocity,
+and attitude with the target.
+
+\TODO{An RPO mission to restock the ISS can be described in five phases: launch, phasing, far-range rendezvous, close-range rendezvous, and docking~\cite{fehse2003}.
+These phases represent the steps necessary to launch a resupply vehicle, such as the commercial SpaceX Cargo Dragon, into a low Earth orbit, match
+the target's ...,  and then close the distance until docking is achieved.}
+
+This report will focus on the close-range rendezvous portion of the mission and model the Dragon's 
+final approach to the ISS using the Ordinary Differential Equation (ODE) system and assumptions developed by W. H. Clohessy and R. S. Wiltshire in 1960.
+o and a

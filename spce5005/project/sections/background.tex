@@ -1,0 +1,128 @@
+\section{Background and Methodology}
+\label{sec:background}
+\subsection{Assumptions}
+The Clohessy-Wiltshire (CW) equations are well suited for representing the close-range rendezvous phase 
+of an RPO mission to service the ISS. The system assumes that the distance from the chaser to the target is
+small relative to the orbit radius and that the orbit is circular. The ISS maintains a mostly circular, low Earth orbit~\cite[p.~9]{nasa_iss_guide2015}
+and the distance between the resupply vehicle and station (a few kilometers when the CW equations are applied)
+is much smaller than the orbital radius of the target (6,778 km). 
+
+Other assumptions to note are that the Earth is treated as a point mass. Other gravitational forces
+from nearby masses such as the Sun, Moon, and even the effects that the spacecraft have on each other are ignored. Forces like 
+atmospheric drag are also not considered. Additionally, the earlier phases of the RPO mission (launch, phasing and far-range rendezvous) are assumed
+to have been completed successfully, leaving Dragon a few kilometers from the ISS and in the same orbital plane,
+where the CW equations apply.
+
+As context, a brief derivation of the CW equations based on the works of Clohessy and Wiltshire~\cite{clohessy1960} and 
+Curtis~\cite[Secs.~7.3--7.4, pp.~322--326]{curtis2005}, are provided below. 
+
+\subsection{Derivation}
+\label{sec:derivation}
+The CW equations are set up by first defining a frame on the target vehicle, the ISS.
+This frame is constructed by setting the positive $x$ as pointing radially outwards from
+the Earth through the vehicleCurtis and the positive $y$ as pointing in the same direction as the target's velocity.
+Finally, the $z$-axis is defined as right-hand normal to the orbital plane.
+This frame, known as the Hill frame~\cite{curtis2005,fehse2003}, is shown in \cref{fig:hill-frame}.
+
+\begin{figure}[htbp]
+  \centering
+  % Curtis's labels are covered with white boxes and relabelled for this report.
+  \begin{tikzpicture}
+    \node[anchor=south west, inner sep=0] (img) {\includegraphics[width=0.65\textwidth]{hill_frame.png}};
+    % Unit square over the image: (0,0) bottom-left, (1,1) top-right
+    \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+      \fill[white] (0.8952,0.9933) rectangle (0.9338,0.9463); % B
+      \fill[white] (0.8607,0.8691) rectangle (0.9255,0.8221); % r_rel
+      \fill[white] (0.7986,0.5906) rectangle (0.8234,0.5487); % A (two boxes to spare the orbit curve)
+      \fill[white] (0.7938,0.5621) rectangle (0.8000,0.5487);
+      \fill[white] (0.5862,0.5000) rectangle (0.6276,0.4564); % r_0
+      \node[anchor=west, inner sep=0] at (0.8979,0.9698) {Dragon};
+      \node[anchor=west, inner sep=0] at (0.8634,0.8456) {$\delta\mathbf{r}$};
+      \node[anchor=west, inner sep=0] at (0.8014,0.5654) {ISS};
+      \node[anchor=east, inner sep=0] at (0.6276,0.4782) {$\mathbf{r}_{\text{ISS}}$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Hill frame $xyz$ attached to the ISS. Adapted from Curtis~\cite[Fig.~7.1]{curtis2005}.}
+  \label{fig:hill-frame}
+\end{figure}
+
+Define $\mathbf{r}_{\text{ISS}}$ as the inertial position vector of the ISS, and $\mathbf{r}_{\text{Dragon}}$ as the
+inertial position vector of Dragon. Then the relative position vector $\delta\mathbf{r}$ of Dragon with respect to the
+ISS is defined by
+\begin{equation}
+  \mathbf{r}_{\text{Dragon}} = \mathbf{r}_{\text{ISS}} + \delta\mathbf{r}.
+  \label{eq:relative-pos-eq}
+\end{equation}
+Taking the derivative twice with respect to time in the inertial frame gives the relative acceleration
+\begin{equation}
+  \ddot{\mathbf{r}}_{\text{Dragon}} = \ddot{\mathbf{r}}_{\text{ISS}} + \delta\ddot{\mathbf{r}}.
+  \label{eq:relative-acc-eq}
+\end{equation}
+The $\delta$ notation is used by Curtis, and is used here, to indicate that $\delta r$ is very small in proportion to
+the orbital radius of the target and chaser, or
+\begin{equation}
+  \frac{\delta r}{r_{\text{ISS}}} \ll 1.
+  \label{eq:relpos}
+\end{equation}
+This fact is used to justify dropping negligible, nonlinear terms in later steps of the derivation. Combining
+\cref{eq:relative-pos-eq,eq:relative-acc-eq} with the two-body equation of motion,
+$\ddot{\mathbf{r}} = -\mu\,\mathbf{r}/r^3$~\cite[Eq.~2.15, p.~37]{curtis2005}, yields
+\begin{equation}
+  \delta\ddot{\mathbf{r}} = -\ddot{\mathbf{r}}_{\text{ISS}} - \mu\,\frac{\mathbf{r}_{\text{ISS}} + \delta\mathbf{r}}{r_{\text{Dragon}}^3},
+  \label{eq:chaser-acc-rel-target-1}
+\end{equation}
+which is the acceleration of Dragon relative to the ISS.
+Using algebra and the binomial theorem, and dropping terms in $\delta r/r_{\text{ISS}}$ with order greater than 1 wherever they appear, gives
+\begin{equation}
+  \delta\ddot{\mathbf{r}} = -\frac{\mu}{r_{\text{ISS}}^3}\left[\delta\mathbf{r}
+    - \frac{3}{r_{\text{ISS}}^2}\left(\mathbf{r}_{\text{ISS}}\cdot\delta\mathbf{r}\right)\mathbf{r}_{\text{ISS}}\right],
+  \label{eq:chaser-acc-rel-target-2}
+\end{equation}
+which is the linearized version of \cref{eq:chaser-acc-rel-target-1} but only as observed from the inertial frame and 
+must be converted into the Hill frame defined at the ISS. This begins with using the previously assumed circular orbit 
+to establish that the frame rotates at the constant rate
+\begin{equation}
+  \boldsymbol{\Omega} = n\hat{\mathbf{k}}
+  \label{eq:rotation}
+\end{equation}
+and the mean motion is
+\begin{equation}
+  n = \sqrt{\frac{\mu}{r_{\text{ISS}}^3}}.
+  \label{eq:mean-motion}
+\end{equation}
+Relating to Hill components,
+\begin{subequations}
+  \label{eq:hill-components}
+  \begin{align}
+    \mathbf{r}_{\text{ISS}} &= r_{\text{ISS}}\,\hat{\mathbf{i}}, \label{eq:hill-r-iss}\\
+    \delta\mathbf{r} &= \delta x\,\hat{\mathbf{i}} + \delta y\,\hat{\mathbf{j}} + \delta z\,\hat{\mathbf{k}}, \label{eq:hill-dr}\\
+    \mathbf{r}_{\text{ISS}}\cdot\delta\mathbf{r} &= r_{\text{ISS}}\,\delta x, \label{eq:hill-dot}
+  \end{align}
+\end{subequations}
+and \cref{eq:chaser-acc-rel-target-2} becomes
+\begin{equation}
+  \delta\ddot{\mathbf{r}} = n^2\left(2\,\delta x\,\hat{\mathbf{i}} - \delta y\,\hat{\mathbf{j}} - \delta z\,\hat{\mathbf{k}}\right).
+  \label{eq:acc-hill-gravity}
+\end{equation}
+The same inertial acceleration, written with derivatives measured in the rotating frame and
+$\dot{\boldsymbol{\Omega}} = \mathbf{0}$, is~\cite[Eqs.~7.16--7.22, pp.~324--325]{curtis2005}
+\begin{equation}
+  \begin{aligned}
+    \delta\ddot{\mathbf{r}}
+      &= \delta\ddot{\mathbf{r}}_{\text{rel}} + \boldsymbol{\Omega}\times\left(\boldsymbol{\Omega}\times\delta\mathbf{r}\right)
+         + 2\,\boldsymbol{\Omega}\times\delta\dot{\mathbf{r}}_{\text{rel}}\\
+      &= \left(\delta\ddot{x} - 2n\,\delta\dot{y} - n^2\delta x\right)\hat{\mathbf{i}}
+       + \left(\delta\ddot{y} + 2n\,\delta\dot{x} - n^2\delta y\right)\hat{\mathbf{j}}
+       + \delta\ddot{z}\,\hat{\mathbf{k}}.
+  \end{aligned}
+  \label{eq:acc-hill-kinematics}
+\end{equation}
+Finally equating \cref{eq:acc-hill-gravity,eq:acc-hill-kinematics} component by component gives the Clohessy-Wiltshire equations
+\begin{subequations}
+  \label{eq:cw}
+  \begin{align}
+    \delta\ddot{x} - 3n^2\,\delta x - 2n\,\delta\dot{y} &= 0, \label{eq:cw-x}\\
+    \delta\ddot{y} + 2n\,\delta\dot{x}                  &= 0, \label{eq:cw-y}\\
+    \delta\ddot{z} + n^2\,\delta z                      &= 0. \label{eq:cw-z}
+  \end{align}
+\end{subequations}
