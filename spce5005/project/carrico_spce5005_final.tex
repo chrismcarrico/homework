@@ -4,9 +4,11 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
+\usepackage{placeins}  % \FloatBarrier keeps floats inside their subsection
 \usepackage{tikz}
 \usepackage{booktabs}
 \usepackage{siunitx}
+\sisetup{per-mode = symbol}  % units as m/s, not m s^-1
 \usepackage{caption}
 \usepackage{subcaption}
 \usepackage{setspace}
@@ -20,7 +22,7 @@
 \setstretch{1.25}
 
 %%%% Report metadata -- edit these %%%%
-\newcommand{\reporttitle}{TODO: Title of the Physical Application and Its Governing ODE}
+\newcommand{\reporttitle}{Modeling Rendezvous with the Internatial Space Station}
 \newcommand{\authorname}{Christian Carrico}
 \newcommand{\course}{SPCE 5005 --- Engineering Analysis for Space Applications}
 \newcommand{\term}{Fall 2026}
@@ -67,7 +69,6 @@
 \input{sections/introduction}
 \input{sections/background}
 \input{sections/analysis}
-\input{sections/results}
 \input{sections/conclusion}
 
 \bibliographystyle{IEEEtran}

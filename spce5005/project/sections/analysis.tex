@@ -4,76 +4,27 @@
 \subsection{Assumed Initial Conditions and Parameters}
 \label{sec:ics}
 
-The scenario follows the R-bar approach used by the original Cargo Dragon to
-reach the ISS~\cite{nasa_crs7}, which is also the textbook R-bar approach to a
-berthing box described by Fehse~\cite[pp.~155--161]{fehse2003}. In the
-CRS-7 sequence, a height-adjust burn first places Dragon on an orbit
-\SI{1.2}{\kilo\meter} below the station. A further burn carries Dragon into
-the station's Approach Ellipsoid, and Dragon stops at a hold point
-\SI{250}{\meter} below the station before it begins the final R-bar
-approach~\cite{nasa_crs7}. The Approach Ellipsoid extends \SI{\pm 2}{\kilo\meter}
-along-track and \SI{\pm 1}{\kilo\meter} radially and cross-track from the
-station, and the Keep-Out Sphere has a radius of \SI{200}{\meter}~\cite[p.~144]{fehse2003}.
-This report models the unpowered coast between those two burns: the transfer
-from the \SI{1.2}{\kilo\meter} drift orbit up to the \SI{250}{\meter} hold point.
+The following initial conditions are derived from the approach strategy scenario described by 
+Fehse~\cite[pp.~155--161]{fehse2003} and portrayed in \cref{fig:rbar-approach}. In this scenario, the 
+chaser vehicle has completed the earlier phases of the RPO mission and is now on the final 
+approach to the target from the +R-bar (negative radial direction). The following analysis defines the
+necessary parameters and explores the initial conditions needed to apply the CW equations and model
+the Dragon's approach to the ISS.
 
-\paragraph{Target orbit.}
-The ISS orbits at roughly \SI{400}{\kilo\meter} to \SI{420}{\kilo\meter}
-altitude~\cite{nasa_crs7}, with a nominal altitude of about \SI{400}{\kilo\meter}~\cite[p.~9]{nasa_iss_guide2015}.
-Following Fehse's examples~\cite[p.~144]{fehse2003},
-a circular orbit at $h = \SI{400}{\kilo\meter}$ is assumed. With the Earth's
-radius and gravitational parameter from Curtis~\cite{curtis2005}, the target's
-orbit radius is $r_{\text{ISS}} = R_E + h = \SI{6778}{\kilo\meter}$, and
-\cref{eq:mean-motion} gives $n = \SI{1.1314e-3}{\radian\per\second}$ and an
-orbital period $P = 2\pi/n = \SI{92.56}{\minute}$, consistent with the roughly \SI{90}{\minute} orbit
-reported by NASA~\cite[p.~9]{nasa_iss_guide2015}.
+\begin{figure}[htbp]
+  \centering
+  \figureorplaceholder{\textwidth}{rbar_approach.png}
+  \caption{Approach strategy to a berthing box on R-bar. Reproduced from Fehse~\cite[Fig.~5.28, p.~157]{fehse2003}.}
+  \label{fig:rbar-approach}
+\end{figure}
 
-\paragraph{Drift orbit before the burn.}
-Before the burn, Dragon is on a circular orbit $\left|\delta x_0\right| = \SI{1200}{\meter}$
-below the station. Dragon stays at a constant altitude below the target only if $\delta\ddot{x} = \delta\dot{x} = 0$, so
-\cref{eq:cw-x} requires
-\begin{equation}
-  \delta\dot{y}_{\text{drift}} = -\tfrac{3}{2}\,n\,\delta x_0 .
-  \label{eq:drift}
-\end{equation}
-For $\delta x_0 = \SI{-1200}{\meter}$, this is a forward drift of
-\SI{2.037}{\meter\per\second}. A lower orbit is faster, so Dragon closes on
-the station from behind. As a check, \cref{eq:drift} gives
-\SI{0.85}{\meter\per\second} for a drift orbit \SI{500}{\meter} below the
-target, which matches the value Fehse reports~\cite[p.~160]{fehse2003}.
-The drift orbit stays outside the Approach Ellipsoid, as ISS safety rules
-require for any trajectory before the approach is authorized~\cite{fehse2003}.
+\paragraph{Parameters}
 
-\paragraph{Transfer burn and initial state.}
-At $t = 0$, Dragon makes a single prograde (along-track) impulse of
-$\Delta v_1 = \SI{0.269}{\meter\per\second}$. The burn is sized so that half
-an orbit later ($t_f = \pi/n = \SI{46.28}{\minute}$) Dragon reaches its
-highest point, $\delta x = \SI{-250}{\meter}$, with zero radial velocity, the same
-geometry as a Hohmann transfer. The along-track starting position is chosen
-so that Dragon arrives directly below the station on R-bar ($\delta y = 0$) at the
-CRS-7 hold point~\cite{nasa_crs7}. The two vehicles are assumed to have
-reached the same orbital plane during phasing, so the out-of-plane state
-starts at zero. The initial conditions for \cref{eq:cw} are therefore
-\begin{equation}
-  \begin{aligned}
-    \delta x(0) &= \delta x_0 = \SI{-1200}{\meter}, & \delta\dot{x}(0) &= \delta\dot{x}_0 = \SI{0}{\meter\per\second},\\
-    \delta y(0) &= \delta y_0 = \SI{-3416}{\meter}, & \delta\dot{y}(0) &= \delta\dot{y}_0 = \SI{2.305}{\meter\per\second},\\
-    \delta z(0) &= \delta z_0 = \SI{0}{\meter},     & \delta\dot{z}(0) &= \delta\dot{z}_0 = \SI{0}{\meter\per\second}.
-  \end{aligned}
-  \label{eq:ics}
-\end{equation}
-The starting range is $\delta r_0 \approx \SI{3.6}{\kilo\meter}$, so
-$\delta r_0/r_{\text{ISS}} \approx \num{5e-4}$ and the linearization in \cref{eq:chaser-acc-rel-target-2} is
-justified. On arrival, Dragon still has an along-track velocity of about
-\SI{0.16}{\meter\per\second} relative to the station. That velocity must be cancelled by a
-stop burn at the hold point, which corresponds to the stop boost at point S4 in Fehse's
-strategy~\cite[p.~157]{fehse2003}. The parameter values are collected in
-\cref{tab:parameters}.
+Natural or known values used in the analysis, separate from the initial conditions.
 
 \begin{table}[htbp]
   \centering
-  \caption{Physical parameters and initial conditions for the Dragon R-bar
-    transfer. Derived values follow from the listed equations.}
+  \caption{Physical parameters of the target (ISS) orbit. Derived values follow from the listed equations.}
   \label{tab:parameters}
   \begin{tabular}{@{}llll@{}}
     \toprule
@@ -81,203 +32,212 @@ strategy~\cite[p.~157]{fehse2003}. The parameter values are collected in
     \midrule
     $\mu$       & Earth gravitational parameter & \SI{398600}{\kilo\meter\cubed\per\second\squared} & \cite{curtis2005} \\
     $R_E$       & Earth equatorial radius        & \SI{6378}{\kilo\meter}       & \cite{curtis2005} \\
-    $h$         & Target (ISS) orbit altitude    & \SI{400}{\kilo\meter}        & \cite{fehse2003,nasa_crs7,nasa_iss_guide2015} \\
-    $r_{\text{ISS}}$       & Target orbit radius            & \SI{6778}{\kilo\meter}       & $R_E + h$ \\
+    $h$         & Target (ISS) orbit altitude    & \SI{418}{\kilo\meter}        & \cite{fehse2003,nasa_crs7,nasa_iss_guide2015} \\
+    $r_{\text{ISS}}$ & Target orbit radius       & \SI{6778}{\kilo\meter}       & $R_E + h$ \\
     $n$         & Target mean motion             & \SI{1.1314e-3}{\radian\per\second} & \cref{eq:mean-motion} \\
-    $P$         & Target orbital period          & \SI{92.56}{\minute}          & $2\pi/n$ \\
-    \midrule
-    $\delta x_0$ & Initial radial position        & \SI{-1200}{\meter}           & \cite{nasa_crs7} \\
-    $\delta y_0$ & Initial along-track position   & \SI{-3416}{\meter}           & arrival at $\delta y=0$ \\
-    $\delta z_0$ & Initial cross-track position   & \SI{0}{\meter}               & coplanar \\
-    $\delta\dot{x}_0$ & Initial radial velocity        & \SI{0}{\meter\per\second}    & circular drift \\
-    $\delta\dot{y}_0$ & Initial along-track velocity   & \SI{2.305}{\meter\per\second} & \cref{eq:drift} $+\,\Delta v_1$ \\
-    $\delta\dot{z}_0$ & Initial cross-track velocity   & \SI{0}{\meter\per\second}    & coplanar \\
-    $\Delta v_1$ & Transfer burn (prograde)      & \SI{0.269}{\meter\per\second} & $\delta x(t_f) = \SI{-250}{\meter}$ \\
-    $t_f$       & Transfer (coast) duration      & \SI{46.28}{\minute}          & $\pi/n$ \\
-    $\delta x_f$ & Hold point below station       & \SI{-250}{\meter}            & \cite{nasa_crs7} \\
     \bottomrule
   \end{tabular}
 \end{table}
+
+\paragraph{Initial Conditions}
+The majority of the initial conditions are borrowed directly from the SpaceX CRS-7 Press kit which estimates the relative position
+of the Dragon at every stage of it's approach to the ISS. During the final approach, there's a series of go/no-go decisions starting 
+from the last heigh adjust burn at about \SI{1.2}{\kilo\meter} below the station and continuing until \SI{10}{\meter}. This analysis will assume one uninterrupted 
+approach from \SI{1200}{\meter} to \SI{250}{\meter}.
+Initial velocity is determined using~\cite[Eq.~(3.24), p.~43]{fehse2003}
+\begin{equation}
+  \delta\dot{y}_{\text{drift}} = -\frac{3}{2}\,n\,\delta x_0 .
+  \label{eq:drift}
+\end{equation}
+which is derived by linearizing Kepler's third law and calculating for small changes in radius. 
+For $n = \SI{1.1314e-3}{\radian\per\second}$ from \cref{tab:parameters} and $\delta x_0 = \SI{-1200}{\meter}$
+\begin{equation}
+  \delta\dot{y}_{\text{drift}} = -\frac{3}{2}\left(\SI{1.1314e-3}{\radian\per\second}\right)\left(\SI{-1200}{\meter}\right)
+  = \SI{2.037}{\meter\per\second}.
+  \label{eq:drift-value}
+\end{equation}
+
+The along-track starting position $\delta y_0$ is chosen so that Dragon arrives directly below the station,
+$\delta y = 0$, when it reaches the hold point half an orbit later at $t_f = \pi/n$. Over that time the drift alone
+would carry Dragon forward $\delta\dot{y}_{\text{drift}}\,t_f = \tfrac{3\pi}{2}\left|\delta x_0\right|$, while raising
+its orbit by $\Delta h = \SI{1200}{\meter} - \SI{250}{\meter} = \SI{950}{\meter}$ sets it back by
+$\tfrac{3\pi}{4}\,\Delta h$~\cite[Eq.~(3.31), p.~52]{fehse2003}. Dragon must therefore start behind the station by the
+net distance,
+\begin{equation}
+  \delta y_0 = -\left(\frac{3\pi}{2}\left|\delta x_0\right| - \frac{3\pi}{4}\,\Delta h\right) = -\pi\left(\SI{1800}{\meter} - \SI{712.5}{\meter}\right) = \SI{-3416}{\meter}.
+  \label{eq:y0}
+\end{equation}
+
+At this stage in the mission, it's assumed that the Dragon is in the same plane as the ISS, so $\delta\ddot{z} = \delta\dot{z} = 0$
+
+\begin{table}[htbp]
+  \centering
+  \caption{Initial conditions for the Dragon transfer at $t = 0$, in the LVLH frame of \cref{fig:hill-frame}.}
+  \label{tab:ics}
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    Symbol & Description & Value & Source \\
+    \midrule
+    $\delta x_0$      & Initial radial position        & \SI{-1200}{\meter}            & \cite[p.~8]{nasa_crs7} \\
+    $\delta y_0$      & Initial along-track position   & \SI{-3416}{\meter}            & \cref{eq:y0} \\
+    $\delta z_0$      & Initial cross-track position   & \SI{0}{\meter}                & coplanar orbits \\
+    $\delta\dot{x}_0$ & Initial radial velocity        & \SI{0}{\meter\per\second}     & circular drift orbit \\
+    $\delta\dot{y}_0$ & Initial along-track velocity   & \SI{2.305}{\meter\per\second} & \cref{eq:drift-value} $+\,\Delta v_1$ \\
+    $\delta\dot{z}_0$ & Initial cross-track velocity   & \SI{0}{\meter\per\second}     & coplanar orbits \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\FloatBarrier
 
 %---------------------------------------------------------------------------
 \subsection{Analytical Solution}
 \label{sec:analytical-method}
 \label{sec:analytical-results}
 
-\Cref{eq:cw} is a homogeneous system of linear ODEs with constant coefficients, and its initial
-conditions, \cref{eq:ics}, are all given at $t = 0$. The Laplace transform~\cite[Ch.~6]{kreyszig2011} suits this
-kind of initial value problem because it replaces the ODEs with algebraic equations that already contain the initial
-conditions, and it extends directly to coupled systems~\cite[Sec.~6.7]{kreyszig2011}. The Laplace transform of a
-function $f(t)$ defined for $t \ge 0$ is~\cite[p.~204]{kreyszig2011}
+The following solution is accomplished using the Laplace Transform, common transforms, and the initial values given in \cref{tab:ics}~\cite[Secs.~6.2 and~6.7]{kreyszig2011}, using~\cite[pp.~204, 211]{kreyszig2011}
 \begin{equation}
-  \Lap{f(t)} = \int_0^\infty e^{-st} f(t)\,\dd t.
+  \Lap{f} = \int_0^\infty e^{-st} f(t)\,\dd t, \qquad
+  \Lap{\dot{f}} = s\Lap{f} - f(0), \qquad
+  \Lap{\ddot{f}} = s^2\Lap{f} - s\,f(0) - \dot{f}(0).
   \label{eq:laplace}
 \end{equation}
-The transform is linear, $\Lap{af + bg} = a\Lap{f} + b\Lap{g}$ for constants $a$ and
-$b$~\cite[p.~206]{kreyszig2011}, and it turns derivatives into multiplication by $s$ while bringing in the initial
-values~\cite[p.~211]{kreyszig2011}:
-\begin{align}
-  \Lap{\dot{f}}  &= s\Lap{f} - f(0), \label{eq:laplace-d1}\\
-  \Lap{\ddot{f}} &= s^2\Lap{f} - s\,f(0) - \dot{f}(0). \label{eq:laplace-d2}
-\end{align}
-The CW equations are solved in three steps, following Kreyszig~\cite[Secs.~6.2 and~6.7]{kreyszig2011}: transform
-the equations, solve the resulting algebraic system, and invert the transforms.
-
-\paragraph{Step 1: Transform.}
-Let $X(s) = \Lap{\delta x(t)}$, $Y(s) = \Lap{\delta y(t)}$ and $Z(s) = \Lap{\delta z(t)}$. Applying
-\cref{eq:laplace-d1,eq:laplace-d2} to each of \cref{eq:cw-x,eq:cw-y,eq:cw-z} gives the
-subsidiary equations
+Let $X = \Lap{\delta x}$, $Y = \Lap{\delta y}$ and $Z = \Lap{\delta z}$. With $\delta\dot{x}_0 = \delta z_0 =
+\delta\dot{z}_0 = 0$ from \cref{tab:ics}, transforming \cref{eq:cw} gives
 \begin{subequations}
   \label{eq:subsidiary}
   \begin{align}
-    \left(s^2X - s\,\delta x_0 - \delta\dot{x}_0\right) - 3n^2X - 2n\left(sY - \delta y_0\right) &= 0,
-      \label{eq:subsidiary-x}\\
-    \left(s^2Y - s\,\delta y_0 - \delta\dot{y}_0\right) + 2n\left(sX - \delta x_0\right) &= 0,
-      \label{eq:subsidiary-y}\\
-    \left(s^2Z - s\,\delta z_0 - \delta\dot{z}_0\right) + n^2Z &= 0.
-      \label{eq:subsidiary-z}
+    s^2X - s\,\delta x_0 - 3n^2X - 2n\left(sY - \delta y_0\right) &= 0, \label{eq:subsidiary-x}\\
+    s^2Y - s\,\delta y_0 - \delta\dot{y}_0 + 2n\left(sX - \delta x_0\right) &= 0, \label{eq:subsidiary-y}\\
+    \left(s^2 + n^2\right)Z &= 0. \label{eq:subsidiary-z}
   \end{align}
 \end{subequations}
-
-\paragraph{Step 2: Solve.}
-The in-plane equations, \cref{eq:subsidiary-x,eq:subsidiary-y}, are coupled through the Coriolis terms, just as
-\cref{eq:cw-x,eq:cw-y} are. Collecting the $X$ and $Y$ terms on the left gives the linear system
+\Cref{eq:subsidiary-z} gives $Z = 0$, so $\delta z(t) = 0$. Collecting \cref{eq:subsidiary-x,eq:subsidiary-y},
 \begin{equation}
   \begin{bmatrix} s^2 - 3n^2 & -2ns \\ 2ns & s^2 \end{bmatrix}
   \begin{bmatrix} X \\ Y \end{bmatrix}
   =
-  \begin{bmatrix} s\,\delta x_0 + \delta\dot{x}_0 - 2n\,\delta y_0 \\ s\,\delta y_0 + \delta\dot{y}_0 + 2n\,\delta x_0 \end{bmatrix},
+  \begin{bmatrix} s\,\delta x_0 - 2n\,\delta y_0 \\ s\,\delta y_0 + \delta\dot{y}_0 + 2n\,\delta x_0 \end{bmatrix},
   \label{eq:subsidiary-matrix}
 \end{equation}
-whose determinant is
+with determinant
 \begin{equation}
-  D(s) = s^2\left(s^2 - 3n^2\right) + 4n^2s^2 = s^2\left(s^2 + n^2\right).
+  D = s^2\left(s^2 - 3n^2\right) + 4n^2s^2 = s^2\left(s^2 + n^2\right).
   \label{eq:determinant}
 \end{equation}
-Solving \cref{eq:subsidiary-matrix} by Cramer's rule and simplifying gives
+By Cramer's rule~\cite[Sec.~7.6]{kreyszig2011},
 \begin{align}
-  X(s) &= \frac{s^2\,\delta x_0 + s\,\delta\dot{x}_0 + 4n^2\,\delta x_0 + 2n\,\delta\dot{y}_0}{s\left(s^2 + n^2\right)},
-    \label{eq:X}\\
-  Y(s) &= \frac{s^3\,\delta y_0 + s^2\,\delta\dot{y}_0 + s\left(n^2\,\delta y_0 - 2n\,\delta\dot{x}_0\right)
-           - 6n^3\,\delta x_0 - 3n^2\,\delta\dot{y}_0}{s^2\left(s^2 + n^2\right)}.
-    \label{eq:Y}
+  X &= \frac{s^2\left(s\,\delta x_0 - 2n\,\delta y_0\right) + 2ns\left(s\,\delta y_0 + \delta\dot{y}_0 + 2n\,\delta x_0\right)}{D}
+     = \frac{s^2\,\delta x_0 + 4n^2\,\delta x_0 + 2n\,\delta\dot{y}_0}{s\left(s^2 + n^2\right)}, \label{eq:X}\\
+  Y &= \frac{\left(s^2 - 3n^2\right)\left(s\,\delta y_0 + \delta\dot{y}_0 + 2n\,\delta x_0\right) - 2ns\left(s\,\delta x_0 - 2n\,\delta y_0\right)}{D}
+     \nonumber\\
+    &= \frac{s^3\,\delta y_0 + s^2\,\delta\dot{y}_0 + n^2s\,\delta y_0 - 6n^3\,\delta x_0 - 3n^2\,\delta\dot{y}_0}{s^2\left(s^2 + n^2\right)}. \label{eq:Y}
 \end{align}
-The out-of-plane equation, \cref{eq:subsidiary-z}, involves only $Z$ and gives directly
+In partial fractions~\cite[Sec.~6.4]{kreyszig2011},
 \begin{equation}
-  Z(s) = \frac{s\,\delta z_0 + \delta\dot{z}_0}{s^2 + n^2}.
-  \label{eq:Z}
-\end{equation}
-
-\paragraph{Step 3: Invert.}
-By \cref{eq:determinant}, every denominator is built from $s$, $s^2$ and $s^2 + n^2$, so each transform splits into
-partial fractions~\cite[Sec.~6.4]{kreyszig2011} of the form
-\begin{equation}
-  X(s) = \frac{A_1}{s} + \frac{B_1 s + C_1}{s^2 + n^2}, \qquad
-  Y(s) = \frac{A_2}{s} + \frac{B_2}{s^2} + \frac{C_2 s + D_2}{s^2 + n^2},
+  X = \frac{A_1}{s} + \frac{B_1 s + C_1}{s^2 + n^2}, \qquad
+  Y = \frac{A_2}{s} + \frac{B_2}{s^2} + \frac{C_2 s + D_2}{s^2 + n^2}.
   \label{eq:partial-fractions}
 \end{equation}
-and only four transform pairs are needed to invert them~\cite[Table~6.1, p.~207]{kreyszig2011}:
+Clearing denominators and matching powers of $s$ with \cref{eq:X,eq:Y}:
 \begin{equation}
-  \Lap{1} = \frac{1}{s}, \qquad
-  \Lap{t} = \frac{1}{s^2}, \qquad
-  \Lap{\cos nt} = \frac{s}{s^2 + n^2}, \qquad
-  \Lap{\sin nt} = \frac{n}{s^2 + n^2}.
-  \label{eq:laplace-pairs}
+  \begin{aligned}
+    X:&\quad s^2:\ A_1 + B_1 = \delta x_0, & s^1&:\ C_1 = 0, & s^0&:\ n^2A_1 = 4n^2\,\delta x_0 + 2n\,\delta\dot{y}_0,\\
+    Y:&\quad s^3:\ A_2 + C_2 = \delta y_0, & s^2&:\ B_2 + D_2 = \delta\dot{y}_0, & s^1&:\ n^2A_2 = n^2\,\delta y_0,\\
+    &  & & & s^0&:\ n^2B_2 = -6n^3\,\delta x_0 - 3n^2\,\delta\dot{y}_0,
+  \end{aligned}
+  \label{eq:pf-matching}
 \end{equation}
-Multiplying out \cref{eq:partial-fractions} and matching powers of $s$ with \cref{eq:X,eq:Y} gives the coefficients
+so
 \begin{equation}
   \begin{aligned}
     A_1 &= 4\,\delta x_0 + \frac{2\,\delta\dot{y}_0}{n}, &
-    B_1 &= -3\,\delta x_0 - \frac{2\,\delta\dot{y}_0}{n}, &
-    C_1 &= \delta\dot{x}_0, \\
-    A_2 &= \delta y_0 - \frac{2\,\delta\dot{x}_0}{n}, &
-    B_2 &= -6n\,\delta x_0 - 3\,\delta\dot{y}_0, &
-    C_2 &= \frac{2\,\delta\dot{x}_0}{n}, \qquad
-    D_2 = 6n\,\delta x_0 + 4\,\delta\dot{y}_0.
+    B_1 &= -3\,\delta x_0 - \frac{2\,\delta\dot{y}_0}{n}, \\
+    A_2 &= \delta y_0, &
+    B_2 &= -6n\,\delta x_0 - 3\,\delta\dot{y}_0, \qquad
+    D_2 = 6n\,\delta x_0 + 4\,\delta\dot{y}_0,
   \end{aligned}
   \label{eq:pf-coefficients}
 \end{equation}
-Inverting term by term with \cref{eq:laplace-pairs} gives the general solution of the unforced CW equations,
+with $C_1 = C_2 = 0$. Inverting with $\Lap{1} = 1/s$, $\Lap{t} = 1/s^2$, $\Lap{\cos nt} = s/(s^2 + n^2)$ and
+$\Lap{\sin nt} = n/(s^2 + n^2)$~\cite[Table~6.1, p.~207]{kreyszig2011},
 \begin{subequations}
   \label{eq:analytical-solution}
   \begin{align}
     \delta x(t) &= \left(4\,\delta x_0 + \frac{2\,\delta\dot{y}_0}{n}\right)
-                 - \left(3\,\delta x_0 + \frac{2\,\delta\dot{y}_0}{n}\right)\cos nt
-                 + \frac{\delta\dot{x}_0}{n}\sin nt,
-      \label{eq:solution-x}\\
-    \delta y(t) &= \left(\delta y_0 - \frac{2\,\delta\dot{x}_0}{n}\right)
-                 - \left(6n\,\delta x_0 + 3\,\delta\dot{y}_0\right)t
-                 + \frac{2\,\delta\dot{x}_0}{n}\cos nt
-                 + \left(6\,\delta x_0 + \frac{4\,\delta\dot{y}_0}{n}\right)\sin nt,
-      \label{eq:solution-y}\\
-    \delta z(t) &= \delta z_0\cos nt + \frac{\delta\dot{z}_0}{n}\sin nt,
-      \label{eq:solution-z}
+                 - \left(3\,\delta x_0 + \frac{2\,\delta\dot{y}_0}{n}\right)\cos nt, \label{eq:solution-x}\\
+    \delta y(t) &= \delta y_0 - \left(6n\,\delta x_0 + 3\,\delta\dot{y}_0\right)t
+                 + \left(6\,\delta x_0 + \frac{4\,\delta\dot{y}_0}{n}\right)\sin nt, \label{eq:solution-y}\\
+    \delta z(t) &= 0, \label{eq:solution-z}
   \end{align}
 \end{subequations}
-which matches the solution given by Curtis~\cite[Eqs.~7.32, 7.36 and~7.39]{curtis2005}.
-
-\paragraph{Solution for the Dragon transfer.}
-Substituting the initial conditions, \cref{eq:ics}, and $n = \SI{1.1314e-3}{\radian\per\second}$ into
-\cref{eq:analytical-solution} gives, with $t$ in seconds and positions in meters,
+which agrees with Curtis~\cite[Eqs.~7.32, 7.36 and~7.39]{curtis2005} for $\delta\dot{x}_0 = \delta z_0 = \delta\dot{z}_0 = 0$.
+Substituting \cref{tab:ics} and $n = \SI{1.1314e-3}{\radian\per\second}$, with $t$ in seconds and positions in meters,
 \begin{subequations}
   \label{eq:dragon-solution}
   \begin{align}
     \delta x(t) &= -725.4 - 474.6\cos nt, \label{eq:dragon-x}\\
-    \delta y(t) &= -3416 + 1.231\,t + 949.2\sin nt, \label{eq:dragon-y}\\
-    \delta z(t) &= 0. \label{eq:dragon-z}
+    \delta y(t) &= -3416 + 1.231\,t + 949.2\sin nt. \label{eq:dragon-y}
   \end{align}
 \end{subequations}
-Radially, Dragon oscillates about a mean height of \SI{-725.4}{\meter} with an amplitude of \SI{474.6}{\meter}, so it
-rises from \SI{-1200}{\meter} to a highest point of about \SI{-250}{\meter} half an orbit later. Along-track, a steady drift
-of \SI{1.231}{\meter\per\second} toward the station carries the oscillation forward, and the out-of-plane motion
-stays at zero because the vehicles are coplanar.
-
-\paragraph{Checks.}
-The solution satisfies the initial conditions: at $t = 0$, \cref{eq:dragon-solution} gives
-$\delta x(0) = -725.4 - 474.6 = \SI{-1200}{\meter}$ and $\delta y(0) = \SI{-3416}{\meter}$, and differentiating gives
-$\delta\dot{x}(0) = 0$ and $\delta\dot{y}(0) = 1.231 + 949.2\,n = \SI{2.305}{\meter\per\second}$. It also satisfies
-the ODEs: substituting \cref{eq:dragon-x,eq:dragon-y} into \cref{eq:cw-x} leaves a constant term proportional to
-$3n(-725.4) + 2(1.231)$ and a $\cos nt$ term proportional to $4(-474.6) + 2(949.2)$, and both are zero to the
-precision shown. Finally, at $t_f = \pi/n = \SI{46.28}{\minute}$ the solution gives
-$\delta x(t_f) = \SI{-250.8}{\meter}$, $\delta y(t_f) = \SI{2.4}{\meter}$, $\delta\dot{x}(t_f) = 0$ and
-$\delta\dot{y}(t_f) = \SI{0.157}{\meter\per\second}$. Dragon therefore arrives at the
-\SI{250}{\meter} hold point directly below the station, as designed in \cref{sec:ics}, to within the rounding of
-$\Delta v_1$ and $\delta y_0$, and with the residual along-track velocity that the stop burn must cancel.
+At $t = 0$ these give $\delta x = -725.4 - 474.6 = \SI{-1200}{\meter}$, $\delta y = \SI{-3416}{\meter}$,
+$\delta\dot{x} = 0$ and $\delta\dot{y} = 1.231 + 949.2\,n = \SI{2.305}{\meter\per\second}$, matching \cref{tab:ics}.
+At $t_f = \pi/n = \SI{46.28}{\minute}$ they give $\delta x = -725.4 + 474.6 = \SI{-250.8}{\meter}$,
+$\delta y = -3416 + 1.231\,t_f = \SI{2.4}{\meter}$, $\delta\dot{x} = 0$ and
+$\delta\dot{y} = 1.231 - 949.2\,n = \SI{0.157}{\meter\per\second}$: Dragon reaches the \SI{250}{\meter} hold point on
+R-bar to within the rounding of $\delta y_0$ and $\delta\dot{y}_0$, with the residual along-track velocity that the stop
+burn must cancel.
 
 %---------------------------------------------------------------------------
-\subsection{Numerical Solution Method(s)}
+\subsection{Numerical Solution}
 \label{sec:numerical-method}
 
-\TODO{Present each numerical method, its order of accuracy and how a higher-order
-ODE is written as a first-order system for the solver. Cite a numerical methods
-reference.}
+\Cref{eq:cw} is solved numerically with the classical fourth-order Runge--Kutta (RK4) algorithm~\cite[Table~21.3,
+p.~905]{kreyszig2011}, applied to the first-order system of \cref{eq:state-space}~\cite[p.~917]{kreyszig2011}. Its inputs
+are the function, the initial values, the step size and the number of steps:
+\begin{equation}
+  \begin{aligned}
+    \mathbf{f}(\mathbf{s}) &= \begin{bmatrix} \delta\dot{x} & \delta\dot{y} & \delta\dot{z} &
+      3n^2\,\delta x + 2n\,\delta\dot{y} & -2n\,\delta\dot{x} & -n^2\,\delta z \end{bmatrix}^{\mathsf{T}},\\
+    \mathbf{s}_0 &= \begin{bmatrix} -1200 & -3416 & 0 & 0 & 2.305 & 0 \end{bmatrix}^{\mathsf{T}},\\
+    h &= t_f/N = \SI{277.67}{\second}, \qquad N = 10,
+  \end{aligned}
+  \label{eq:rk4-inputs}
+\end{equation}
+with $n = \SI{1.1314e-3}{\radian\per\second}$, $\mathbf{s}_0$ from \cref{tab:ics} (positions in meters, velocities in
+meters per second) and $t_f = \pi/n$. The resulting steps, computed by \texttt{code/rk4\_cw.py}, are listed in
+\cref{tab:rk4}; the cross-track components stay zero and are omitted.
 
-For the initial value problem $y' = f(x,y)$, $y(x_0)=y_0$ with step size $h$,
-the classical fourth-order Runge--Kutta method~\cite{butcher2016} is
-\begin{align}
-  k_1 &= h\,f(x_n,\, y_n), \label{eq:rk4-k1}\\
-  k_2 &= h\,f\!\left(x_n + \tfrac{h}{2},\, y_n + \tfrac{k_1}{2}\right), \\
-  k_3 &= h\,f\!\left(x_n + \tfrac{h}{2},\, y_n + \tfrac{k_2}{2}\right), \\
-  k_4 &= h\,f(x_n + h,\, y_n + k_3), \\
-  y_{n+1} &= y_n + \tfrac{1}{6}\left(k_1 + 2k_2 + 2k_3 + k_4\right). \label{eq:rk4}
-\end{align}
+\begin{table}[htbp]
+  \centering
+  \caption{RK4 solution of the Dragon transfer with $h = \SI{277.67}{\second}$: step, time, position components of
+    $\mathbf{s}_k$ and the auxiliary quantities $\mathbf{k}_1$--$\mathbf{k}_4$. Generated by \texttt{code/rk4\_cw.py}.}
+  \label{tab:rk4}
+  \input{tables/rk4_table}
+\end{table}
+\FloatBarrier
 
 %---------------------------------------------------------------------------
-\subsection{Error Metrics}
+\subsection{Error Analysis}
 \label{sec:error-metrics}
 
-The numerical solution $y_n$ is compared with the analytical solution $y(x_n)$
-using the absolute and relative errors
-\begin{equation}
-  \epsilon_n = \left| y(x_n) - y_n \right|, \qquad
-  \epsilon_{\text{rel},n} = \frac{\left| y(x_n) - y_n \right|}{\left| y(x_n) \right|},
-  \label{eq:error}
-\end{equation}
-and the maximum (global) error over the interval,
-$E_{\max} = \max_n \epsilon_n$.
-For a method of order $p$, $E_{\max} = \mathcal{O}(h^p)$, so the observed order can be
-estimated from two step sizes:
-\begin{equation}
-  p \approx \frac{\ln\!\left(E_{\max}(h_1)/E_{\max}(h_2)\right)}{\ln\left(h_1/h_2\right)}.
-  \label{eq:observed-order}
-\end{equation}
+The error $\epsilon$ and relative error $\epsilon_r$ of each RK4 position in \cref{tab:rk4} are computed with the
+definitions of Kreyszig~\cite[Sec.~19.1, Eqs.~(6) and~(7), p.~794]{kreyszig2011}, taking \cref{eq:analytical-solution}
+with the initial conditions of \cref{tab:ics} as the exact value. The results are listed in \cref{tab:rk4-error}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Error $\epsilon$ and relative error $\epsilon_r$~\cite[p.~794]{kreyszig2011} of the RK4 positions in
+    \cref{tab:rk4} ($h = \SI{277.67}{\second}$). Generated by \texttt{code/rk4\_cw.py}.}
+  \label{tab:rk4-error}
+  \input{tables/rk4_error_table}
+\end{table}
+
+The largest errors are $\left|\epsilon\right| = \SI{0.079}{\meter}$ in $\delta x$ (at $k = 7$) and
+\SI{0.234}{\meter} in $\delta y$ (at $k = 10$), both small compared with the \SI{250}{\meter} hold point. The relative
+error in $\delta x$ stays below \num{2.3e-4}. In $\delta y$ it grows to \num{-9.8e-2} at $t_f$ only because the exact
+value approaches zero there, where $\epsilon_r$ is undefined~\cite[p.~794]{kreyszig2011}.
+
+RK4 has a global error of $\mathcal{O}(h^4)$~\cite[Table~21.7, p.~908]{kreyszig2011}. Repeating the integration with
+$N = 20$ ($h = \SI{138.84}{\second}$) reduces the largest error from \SI{7.90e-2}{\meter} to \SI{4.65e-3}{\meter} in
+$\delta x$ and from \SI{2.34e-1}{\meter} to \SI{1.50e-2}{\meter} in $\delta y$, factors of 17.0 and 15.6. The observed
+orders, $\log_2$ of these factors, are 4.09 and 3.96, in agreement with the expected order of four.

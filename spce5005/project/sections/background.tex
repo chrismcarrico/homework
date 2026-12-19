@@ -5,7 +5,7 @@ The Clohessy-Wiltshire (CW) equations are well suited for representing the close
 of an RPO mission to service the ISS. The system assumes that the distance from the chaser to the target is
 small relative to the orbit radius and that the orbit is circular. The ISS maintains a mostly circular, low Earth orbit~\cite[p.~9]{nasa_iss_guide2015}
 and the distance between the resupply vehicle and station (a few kilometers when the CW equations are applied)
-is much smaller than the orbital radius of the target (6,778 km). 
+is much smaller than the orbital radius of the target (\SI{6778}{\kilo\meter}). 
 
 Other assumptions to note are that the Earth is treated as a point mass. Other gravitational forces
 from nearby masses such as the Sun, Moon, and even the effects that the spacecraft have on each other are ignored. Forces like 
@@ -22,7 +22,7 @@ The CW equations are set up by first defining a frame on the target vehicle, the
 This frame is constructed by setting the positive $x$ as pointing radially outwards from
 the Earth through the vehicleCurtis and the positive $y$ as pointing in the same direction as the target's velocity.
 Finally, the $z$-axis is defined as right-hand normal to the orbital plane.
-This frame, known as the Hill frame~\cite{curtis2005,fehse2003}, is shown in \cref{fig:hill-frame}.
+This frame, known as the local-vertical/local-horizontal (LVLH) frame~\cite{curtis2005,fehse2003}, is shown in \cref{fig:hill-frame}.
 
 \begin{figure}[htbp]
   \centering
@@ -42,7 +42,7 @@ This frame, known as the Hill frame~\cite{curtis2005,fehse2003}, is shown in \cr
       \node[anchor=east, inner sep=0] at (0.6276,0.4782) {$\mathbf{r}_{\text{ISS}}$};
     \end{scope}
   \end{tikzpicture}
-  \caption{Hill frame $xyz$ attached to the ISS. Adapted from Curtis~\cite[Fig.~7.1]{curtis2005}.}
+  \caption{LVLH frame $xyz$ attached to the ISS. Adapted from Curtis~\cite[Fig.~7.1]{curtis2005}.}
   \label{fig:hill-frame}
 \end{figure}
 
@@ -79,7 +79,7 @@ Using algebra and the binomial theorem, and dropping terms in $\delta r/r_{\text
   \label{eq:chaser-acc-rel-target-2}
 \end{equation}
 which is the linearized version of \cref{eq:chaser-acc-rel-target-1} but only as observed from the inertial frame and 
-must be converted into the Hill frame defined at the ISS. This begins with using the previously assumed circular orbit 
+must be converted into the LVLH frame defined at the ISS. This begins with using the previously assumed circular orbit 
 to establish that the frame rotates at the constant rate
 \begin{equation}
   \boldsymbol{\Omega} = n\hat{\mathbf{k}}
@@ -90,7 +90,7 @@ and the mean motion is
   n = \sqrt{\frac{\mu}{r_{\text{ISS}}^3}}.
   \label{eq:mean-motion}
 \end{equation}
-Relating to Hill components,
+Relating to LVLH components,
 \begin{subequations}
   \label{eq:hill-components}
   \begin{align}
@@ -126,3 +126,49 @@ Finally equating \cref{eq:acc-hill-gravity,eq:acc-hill-kinematics} component by 
     \delta\ddot{z} + n^2\,\delta z                      &= 0. \label{eq:cw-z}
   \end{align}
 \end{subequations}
+
+%---------------------------------------------------------------------------
+\subsection{Methodology}
+\label{sec:methodology}
+The CW equations, \cref{eq:cw}, with Dragon's relative state at $t = 0$ (\cref{sec:ics}) form an initial value problem.
+Following Kreyszig~\cite{kreyszig2011}, it is solved analytically with the Laplace transform and numerically with the
+classical fourth-order Runge--Kutta (RK4) method, and the analytical solution is used as the exact value when computing
+the error of the numerical one.
+
+\paragraph{Analytical method.}
+Kreyszig solves a linear initial value problem with constant coefficients in three steps~\cite[p.~214]{kreyszig2011}:
+(1)~transform the ODE into an algebraic subsidiary equation, using the transforms of derivatives, which bring in the
+initial conditions; (2)~solve the subsidiary equation by algebra; and (3)~invert the solution, reducing it by partial
+fractions to terms found in a table of transforms. For a system of ODEs the same steps apply, and the subsidiary
+equations form a linear algebraic system~\cite[Sec.~6.7, p.~242]{kreyszig2011}. In \cref{eq:cw} the out-of-plane
+equation, \cref{eq:cw-z}, is independent, while the in-plane equations, \cref{eq:cw-x,eq:cw-y}, are coupled through the
+Coriolis terms and give a $2\times2$ system, solved by Cramer's rule~\cite[Sec.~7.6]{kreyszig2011}. The steps are carried
+out in \cref{sec:analytical-method}.
+
+\paragraph{Numerical method.}
+Kreyszig's RK4 algorithm~\cite[Table~21.3, p.~905]{kreyszig2011} takes as inputs the function $\mathbf{f}$, the initial
+values, the step size $h$ and the number of steps $N$, and outputs the approximate solution at $N$ equally spaced
+points. It applies to a system of first-order ODEs in vector form~\cite[p.~917]{kreyszig2011}, so \cref{eq:cw} is first
+reduced to first order by taking the velocities as additional unknowns~\cite[Sec.~21.3, Eqs.~(3)--(4),
+p.~916]{kreyszig2011}. With the state vector
+\begin{equation}
+  \mathbf{s}(t) = \begin{bmatrix} \delta x & \delta y & \delta z & \delta\dot{x} & \delta\dot{y} & \delta\dot{z} \end{bmatrix}^{\mathsf{T}},
+  \label{eq:state}
+\end{equation}
+\cref{eq:cw} becomes
+\begin{equation}
+  \dot{\mathbf{s}} = \mathbf{f}(\mathbf{s}) = \mathbf{A}\,\mathbf{s}, \qquad
+  \mathbf{A} =
+  \begin{bmatrix}
+    0    & 0 & 0    & 1   & 0  & 0 \\
+    0    & 0 & 0    & 0   & 1  & 0 \\
+    0    & 0 & 0    & 0   & 0  & 1 \\
+    3n^2 & 0 & 0    & 0   & 2n & 0 \\
+    0    & 0 & 0    & -2n & 0  & 0 \\
+    0    & 0 & -n^2 & 0   & 0  & 0
+  \end{bmatrix},
+  \qquad \mathbf{s}(0) = \mathbf{s}_0 ,
+  \label{eq:state-space}
+\end{equation}
+where the first three rows define the velocities and the last three are \cref{eq:cw-x,eq:cw-y,eq:cw-z} solved for the
+accelerations. The inputs and the resulting steps are given in \cref{sec:numerical-method}.

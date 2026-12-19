@@ -1,19 +1,28 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-\TODO{This section must stand on its own: a reader should fully understand the
-work and its results from the conclusion alone. Don't just summarize; walk
-through the work from start to finish and highlight each significant point.}
+Rendezvous and proximity operations let a chaser vehicle resupply or service a target such as the International Space
+Station (ISS), and their close-range phase demands a model of relative motion that is simple to design with and
+accurate enough to trust~\cite{fehse2003,reesman2018}. This report modeled the final unpowered coast of a SpaceX Cargo
+Dragon toward the ISS with the Clohessy--Wiltshire (CW) equations~\cite{clohessy1960,curtis2005}: three linear,
+constant-coefficient ODEs for the chaser's position in the target's rotating LVLH frame, valid for a circular target
+orbit and small separations. Following the CRS-7 sequence~\cite{nasa_crs7} and Fehse's R-bar strategy~\cite{fehse2003},
+Dragon starts on a drift orbit \SI{1200}{\meter} below and \SI{3416}{\meter} behind the station, moving forward at
+\SI{2.305}{\meter\per\second} after a small prograde burn, and coasts half an orbit ($t_f = \SI{46.28}{\minute}$) up to
+the \SI{250}{\meter} hold point on R-bar.
 
-\TODO{Restate the problem and the motivation for it.}
+Following Kreyszig~\cite{kreyszig2011}, the system was solved analytically with the Laplace transform and numerically
+with fourth-order Runge--Kutta (RK4). The closed-form solution, $\delta x(t) = -725.4 - 474.6\cos nt$ and
+$\delta y(t) = -3416 + 1.231\,t + 949.2\sin nt$ (meters, seconds), shows Dragon oscillating about a mean depth of
+\SI{725}{\meter} while drifting steadily toward the station. With ten steps of \SI{277.67}{\second}, RK4 matched it to
+within \SI{0.079}{\meter} radially and \SI{0.234}{\meter} along-track, and halving the step gave observed orders of 4.09
+and 3.96, as expected for RK4. Both solutions place Dragon about \SI{250.8}{\meter} below the station and within
+\SI{3}{\meter} of R-bar at $t_f$, still drifting forward at \SI{0.157}{\meter\per\second}; that is the stop burn needed to
+hold position, and with the transfer burn the climb costs about \SI{0.43}{\meter\per\second} in total.
 
-\TODO{Restate the governing ODE, the initial conditions and the solution methods.}
-
-\TODO{Give the key results with numbers: the analytical solution, the errors of
-each numerical method, the observed orders and the derived quantity.}
-
-\TODO{Explain the significance of the work to the wider field.}
-
-\TODO{Describe complications and limitations (simplifying assumptions, parameter
-uncertainty, numerical stability), and future work such as nonlinear effects,
-adaptive step sizes or experimental validation.}
+The two methods complement each other. The Laplace solution is exact and exposes the physics, but it is limited to
+linear, constant-coefficient equations; RK4 is approximate and offers no formula, but it is simple, its error behaves
+predictably, and it extends to models with no closed-form solution. The main limitations are those of the CW model
+itself (circular orbit, no drag or oblateness, instantaneous burns) and the stop at the \SI{250}{\meter} hold point, short
+of capture. Future work could add these perturbations and integrate them numerically, use an adaptive step size, and
+carry the model through the final approach to capture.
